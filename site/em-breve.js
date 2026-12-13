@@ -149,30 +149,38 @@ function resizeCanvas() {
 }
 
 function drawRibbon({ start, end, curve, direction, spread, phase, bands, columns, time }) {
-  const motion = reducedMotion.matches ? 0 : time * 0.00008;
+  const flow = reducedMotion.matches ? 0 : time * 0.000018;
+  const waveMotion = reducedMotion.matches ? 0 : time * 0.00105;
+  const shimmerMotion = reducedMotion.matches ? 0 : time * 0.0021;
 
   for (let band = 0; band < bands; band += 1) {
     const bandPosition = bands === 1 ? 0 : band / (bands - 1);
     const bandOffset = (bandPosition - 0.5) * (width < 640 ? spread * 0.72 : spread);
-    const bandFade = Math.sin(Math.PI * (0.1 + bandPosition * 0.8));
+    const bandFade = Math.pow(Math.sin(Math.PI * (0.04 + bandPosition * 0.92)), 0.55);
 
     for (let column = 0; column < columns; column += 1) {
-      const progress = columns === 1 ? 0 : column / (columns - 1);
-      const edgeFade = Math.sin(Math.PI * progress);
-      const bend = Math.sin(progress * Math.PI) * curve;
-      const drift = Math.sin(progress * 7 + band * 0.62 + motion * 2 + phase);
-      const shimmer = 0.62 + Math.sin(progress * 18 - motion * 4 + band * 0.9 + phase) * 0.28;
+      const baseProgress = columns === 1 ? 0 : column / (columns - 1);
+      const progress = (baseProgress + flow + band * 0.0018) % 1;
+      const edgeFade = Math.pow(Math.sin(Math.PI * progress), 0.48);
+      const bend = Math.sin(progress * Math.PI);
+      const drift = Math.sin(progress * 10 + band * 0.48 + waveMotion + phase);
+      const crossDrift = Math.cos(progress * 6.5 - band * 0.31 - waveMotion * 0.72 + phase);
+      const shimmer = 0.72 + Math.sin(progress * 22 - shimmerMotion + band * 0.83 + phase) * 0.28;
 
       const x = width * (start.x + (end.x - start.x) * progress)
         + direction.x * bandOffset
-        + drift * 2.4;
+        + bend * curve.x
+        + drift * 5.5
+        + crossDrift * 2.2;
       const y = height * (start.y + (end.y - start.y) * progress)
         + direction.y * bandOffset
-        + bend
-        + drift * 3.2;
-      const alpha = Math.max(0, edgeFade * bandFade * shimmer * 0.62);
-      const warmMix = (Math.sin(progress * 9 + band * 0.55 + phase) + 1) / 2;
-      const radius = 0.52 + warmMix * 0.72;
+        + bend * curve.y
+        + drift * 7.5
+        + crossDrift * 2.8;
+      const alpha = Math.max(0, edgeFade * bandFade * shimmer * 0.78);
+      const warmMix = (Math.sin(progress * 11 + band * 0.52 + phase) + 1) / 2;
+      const highlight = (column + band * 3) % 23 === 0 ? 0.32 : 0;
+      const radius = 0.58 + warmMix * 0.72 + highlight;
 
       context.beginPath();
       context.fillStyle = warmMix > 0.5
@@ -189,26 +197,26 @@ function drawParticles(time = 0) {
   const compact = width < 640;
 
   drawRibbon({
-    start: compact ? { x: 0.32, y: -0.1 } : { x: 0.51, y: -0.08 },
-    end: { x: 1.13, y: compact ? 0.45 : 0.46 },
-    curve: compact ? -24 : -38,
-    direction: { x: 0.34, y: -0.2 },
-    spread: 210,
+    start: compact ? { x: 0.26, y: -0.16 } : { x: 0.47, y: -0.15 },
+    end: { x: compact ? 1.27 : 1.14, y: compact ? 0.52 : 0.54 },
+    curve: compact ? { x: -42, y: -26 } : { x: -92, y: -44 },
+    direction: { x: -0.55, y: 0.48 },
+    spread: compact ? 310 : 430,
     phase: 0.7,
-    bands: compact ? 9 : 13,
-    columns: compact ? 38 : 52,
+    bands: compact ? 20 : 29,
+    columns: compact ? 64 : 92,
     time,
   });
 
   drawRibbon({
-    start: { x: -0.16, y: compact ? 0.54 : 0.5 },
-    end: compact ? { x: 0.46, y: 1.12 } : { x: 0.38, y: 1.1 },
-    curve: compact ? 22 : 34,
-    direction: { x: -0.58, y: 0.46 },
-    spread: 300,
+    start: { x: compact ? -0.36 : -0.2, y: compact ? 0.48 : 0.43 },
+    end: compact ? { x: 0.68, y: 1.2 } : { x: 0.47, y: 1.18 },
+    curve: compact ? { x: 46, y: 26 } : { x: 94, y: 38 },
+    direction: { x: 0.56, y: -0.48 },
+    spread: compact ? 320 : 450,
     phase: 3.1,
-    bands: compact ? 9 : 13,
-    columns: compact ? 36 : 48,
+    bands: compact ? 21 : 30,
+    columns: compact ? 66 : 94,
     time,
   });
 
