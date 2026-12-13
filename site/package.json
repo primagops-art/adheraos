@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "node ../tools/local-server.mjs --port 4173",
-    "start": "npm run dev"
+    "start": "npm run dev",
+    "test": "node --test ../tests/prelaunch.test.mjs"
   },
   "dependencies": {
     "@vercel/functions": "^3.6.2"
