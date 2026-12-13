@@ -90,33 +90,6 @@ input:focus-visible {
   background: rgba(124, 101, 54, 0.09);
 }
 
-.horizon {
-  position: fixed;
-  right: -20%;
-  bottom: -69%;
-  left: -20%;
-  z-index: -2;
-  height: 94%;
-  overflow: visible;
-  border-radius: 50% 50% 0 0;
-  pointer-events: none;
-  transform: perspective(1000px) rotateX(14deg);
-  transform-origin: center top;
-}
-
-.horizon::before {
-  position: absolute;
-  inset: 0;
-  content: "";
-  border-top: 1px solid rgba(230, 180, 139, 0.56);
-  border-radius: inherit;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(101, 62, 39, 0.16), transparent 33%),
-    linear-gradient(180deg, rgba(24, 18, 15, 0.72), #050505 24%);
-  box-shadow:
-    0 -1px 8px rgba(201, 139, 91, 0.2),
-    0 -28px 92px rgba(165, 99, 57, 0.13);
-}
 
 .prelaunch {
   position: relative;
@@ -597,12 +570,6 @@ input:focus-visible {
     max-width: 36ch;
     font-size: 0.98rem;
     line-height: 1.67;
-  }
-
-  .horizon {
-    right: -48%;
-    bottom: -72%;
-    left: -48%;
   }
 
   .prelaunch-footer {
