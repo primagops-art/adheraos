@@ -1,3 +1,80 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Adhera — Em breve</title><style>
-*{box-sizing:border-box}body{margin:0;background:#090809;color:#fafafa;font:16px Arial,sans-serif;min-height:100svh;display:grid;place-items:center;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 90%,#5a3d2d55,transparent 55%),radial-gradient(circle,#c8a88b88 1px,transparent 1.5px);background-size:auto,16px 16px;mask-image:linear-gradient(135deg,#000,transparent 38%,transparent 62%,#000);pointer-events:none}.horizon{position:fixed;top:79%;left:-20%;width:140%;height:70%;border-radius:50%;border-top:2px solid #d8ad8c;box-shadow:0 -10px 65px #c89c7660;background:#090809;pointer-events:none}main{position:relative;text-align:center;width:min(90%,760px);padding:48px 12px 18vh}.brand{display:inline-flex;align-items:center;gap:14px;background:none;border:0;color:white;font-size:32px;font-weight:bold;cursor:pointer;padding:12px}.brand img{width:56px;height:auto}.eyebrow{margin-top:70px;letter-spacing:.45em;color:#bcb4af;font-size:13px}h1{font-size:clamp(34px,5vw,60px);line-height:1.1;letter-spacing:-.04em;margin:30px 0}p{color:#bdb7b4;line-height:1.6;font-size:clamp(16px,2vw,21px)}.line{width:70px;height:2px;background:#d9b49a;margin:45px auto;box-shadow:0 0 15px #d9b49a}dialog{width:min(92vw,460px);background:linear-gradient(145deg,#211b18,#0c0b0c);color:white;border:1px solid #806757;border-radius:24px;padding:34px;text-align:center;box-shadow:0 0 60px #bd94702a}dialog::backdrop{background:#000a;backdrop-filter:blur(10px)}dialog h2{font-size:30px;margin:22px 0 0}dialog p{font-size:15px}input,button.submit{width:100%;padding:15px;border-radius:24px;font:inherit}input{background:#0c0b0b;color:white;border:1px solid #66564d;margin:20px 0 14px}button.submit{background:#f8f1eb;color:#111;border:0;font-weight:bold;cursor:pointer}.cancel{background:none;border:0;color:#bdb7b4;margin-top:20px;cursor:pointer;font:inherit}#error{color:#efb5a7;font-size:14px}
-</style><div class="horizon"></div><main><button class="brand" id="brand" aria-label="Adhera"><img src="/adhera-symbol.png" alt="">Adhera</button><div class="eyebrow">EM BREVE</div><h1>Estamos preparando<br>uma nova experiência.</h1><p>A Adhera estará no ar em breve, com novidades e melhorias<br> para oferecer uma experiência ainda mais completa.</p><div class="line"></div></main><dialog id="login"><div class="brand"><img src="/adhera-symbol.png" alt="">Adhera</div><h2>Acesso restrito</h2><p>Ambiente privado de desenvolvimento.</p><form id="form"><input type="password" name="password" placeholder="Senha de acesso" aria-label="Senha de acesso" autocomplete="current-password" required><button class="submit">Acessar ambiente →</button><div id="error" role="alert"></div></form><button class="cancel" id="cancel">Cancelar</button></dialog><script>let count=0,last=0;const d=document.querySelector('#login');document.querySelector('#brand').onclick=()=>{let now=Date.now();count=now-last>1200?1:count+1;last=now;if(count===3){count=0;d.showModal()}};document.querySelector('#cancel').onclick=()=>d.close();document.querySelector('#form').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;try{const r=await fetch('/api/prelaunch-login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:e.target.password.value})});if(r.ok)location.replace('/');else document.querySelector('#error').textContent='Acesso não autorizado.'}catch{document.querySelector('#error').textContent='Não foi possível conectar.'}finally{b.disabled=false}};</script></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; connect-src 'self'; font-src 'self'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data:; object-src 'none'; script-src 'self'; style-src 'self'; upgrade-insecure-requests">
+  <title>Adhera — Em breve</title>
+  <link rel="preload" href="/adhera-symbol.png" as="image">
+  <link rel="stylesheet" href="/em-breve.css">
+  <script src="/em-breve.js" defer></script>
+</head>
+<body>
+  <canvas class="particle-field" id="particleField" aria-hidden="true"></canvas>
+  <div class="ambient ambient--copper" aria-hidden="true"></div>
+  <div class="ambient ambient--gold" aria-hidden="true"></div>
+  <div class="horizon" aria-hidden="true">
+    <span class="horizon__line"></span>
+    <span class="horizon__glow"></span>
+  </div>
+
+  <main class="prelaunch" id="main-content">
+    <button class="brand" id="brandTrigger" type="button" aria-label="Adhera">
+      <img src="/adhera-symbol.png" alt="" width="86" height="64">
+      <span>Adhera</span>
+    </button>
+
+    <div class="prelaunch__copy">
+      <p class="eyebrow">EM BREVE</p>
+      <h1>Estamos preparando<br><span>uma nova experiência.</span></h1>
+      <p class="lead">A Adhera estará no ar em breve, com novidades e melhorias para oferecer uma experiência ainda mais completa.</p>
+      <span class="warm-line" aria-hidden="true"></span>
+    </div>
+  </main>
+
+  <footer class="prelaunch-footer">
+    <span>Adhera Interconnected Solutions</span>
+    <span aria-hidden="true">•</span>
+    <span>Brasil</span>
+  </footer>
+
+  <dialog class="access-dialog" id="accessDialog" aria-labelledby="accessTitle" aria-describedby="accessDescription">
+    <form class="access-card" id="accessForm" novalidate>
+      <button class="dialog-close" id="dialogClose" type="button" aria-label="Fechar acesso restrito">
+        <span aria-hidden="true"></span>
+      </button>
+
+      <div class="dialog-brand" aria-hidden="true">
+        <img src="/adhera-symbol.png" alt="" width="62" height="46">
+        <span>Adhera</span>
+      </div>
+
+      <p class="dialog-eyebrow">ÁREA RESERVADA</p>
+      <h2 id="accessTitle">Acesso restrito</h2>
+      <p class="dialog-description" id="accessDescription">Ambiente privado de desenvolvimento.</p>
+
+      <label class="field-label" for="prelaunchPassword">Senha</label>
+      <div class="password-field">
+        <input id="prelaunchPassword" name="password" type="password" placeholder="Digite a senha de acesso" autocomplete="current-password" maxlength="1024" required>
+        <button class="password-toggle" id="passwordToggle" type="button" aria-label="Mostrar senha" aria-pressed="false">
+          <svg class="eye eye--open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 12s3.2-5.2 9.2-5.2S21.2 12 21.2 12 18 17.2 12 17.2 2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="2.4"/></svg>
+          <svg class="eye eye--closed" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M10.4 7c.5-.1 1-.2 1.6-.2 6 0 9.2 5.2 9.2 5.2a16 16 0 0 1-2.5 3.1M6.2 8.2A15.3 15.3 0 0 0 2.8 12s3.2 5.2 9.2 5.2c1 0 2-.2 2.8-.4M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+        </button>
+      </div>
+
+      <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
+
+      <button class="access-submit" id="accessSubmit" type="submit">
+        <span class="submit-label">Acessar ambiente</span>
+        <span class="submit-arrow" aria-hidden="true">→</span>
+      </button>
+      <button class="access-cancel" id="accessCancel" type="button">Cancelar</button>
+    </form>
+  </dialog>
+
+  <noscript><p class="noscript">Ative o JavaScript para acessar o ambiente privado.</p></noscript>
+</body>
+</html>
