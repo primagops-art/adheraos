@@ -137,6 +137,34 @@ let width = 0;
 let height = 0;
 let pixelRatio = 1;
 
+document.querySelectorAll('.access-card button').forEach((button) => {
+  let glowFrame = 0;
+  let glowX = 50;
+  let glowY = 50;
+
+  button.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    const bounds = button.getBoundingClientRect();
+    glowX = Math.max(0, Math.min(100, ((event.clientX - bounds.left) / bounds.width) * 100));
+    glowY = Math.max(0, Math.min(100, ((event.clientY - bounds.top) / bounds.height) * 100));
+
+    if (!glowFrame) {
+      glowFrame = window.requestAnimationFrame(() => {
+        button.style.setProperty('--glow-x', `${glowX}%`);
+        button.style.setProperty('--glow-y', `${glowY}%`);
+        glowFrame = 0;
+      });
+    }
+  });
+
+  button.addEventListener('pointerleave', () => {
+    window.cancelAnimationFrame(glowFrame);
+    glowFrame = 0;
+    button.style.removeProperty('--glow-x');
+    button.style.removeProperty('--glow-y');
+  });
+});
+
 function resizeCanvas() {
   pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
   width = window.innerWidth;
@@ -184,8 +212,8 @@ function drawRibbon({ start, end, curve, direction, spread, phase, bands, column
 
       context.beginPath();
       context.fillStyle = warmMix > 0.5
-        ? `rgba(226, 184, 132, ${alpha})`
-        : `rgba(178, 112, 74, ${alpha * 0.9})`;
+        ? `rgba(236, 190, 138, ${alpha})`
+        : `rgba(196, 119, 75, ${alpha * 0.92})`;
       context.arc(x, y, radius, 0, Math.PI * 2);
       context.fill();
     }
@@ -236,8 +264,8 @@ function drawTopField(time, compact) {
 
       context.beginPath();
       context.fillStyle = warmMix > 0.48
-        ? `rgba(226, 184, 132, ${alpha})`
-        : `rgba(178, 112, 74, ${alpha * 0.88})`;
+        ? `rgba(236, 190, 138, ${alpha})`
+        : `rgba(196, 119, 75, ${alpha * 0.9})`;
       context.arc(x, y, radius, 0, Math.PI * 2);
       context.fill();
     }

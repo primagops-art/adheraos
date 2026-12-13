@@ -5,9 +5,9 @@
   --text: #f7f4ef;
   --muted: #aaa29b;
   --faint: #746d68;
-  --copper: #b67b55;
-  --copper-bright: #d6a77f;
-  --gold: #d4bd85;
+  --copper: #c47f52;
+  --copper-bright: #e0ad82;
+  --gold: #ddc38d;
   --border: rgba(218, 174, 139, 0.18);
   --danger: #e7a48f;
   font-family: Inter, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
@@ -79,7 +79,7 @@ input:focus-visible {
   bottom: -28vh;
   width: min(66vw, 980px);
   height: min(66vw, 980px);
-  background: rgba(129, 70, 40, 0.16);
+  background: rgba(145, 76, 40, 0.2);
 }
 
 .ambient--gold {
@@ -131,33 +131,30 @@ input:focus-visible {
 }
 
 .brand {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 14px;
   margin: 0;
-  padding: 12px 18px;
+  padding: 0;
   border: 0;
-  border-radius: 18px;
+  border-radius: 0;
   color: #fff;
   background: transparent;
-  cursor: pointer;
+  cursor: default;
   user-select: none;
-  transition: background 180ms ease, transform 180ms ease;
-}
-
-.brand:hover {
-  background: rgba(255, 255, 255, 0.025);
-}
-
-.brand:active {
-  transform: scale(0.985);
 }
 
 .brand img {
-  width: clamp(54px, 5vw, 72px);
-  height: auto;
-  filter: drop-shadow(0 0 18px rgba(235, 198, 164, 0.12));
+  width: clamp(58px, 5vw, 74px);
+  height: clamp(51px, 4.45vw, 66px);
+  padding: 3px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, #080808 0 57%, rgba(8, 8, 8, 0.96) 66%, transparent 80%);
+  filter: drop-shadow(0 0 12px rgba(235, 182, 137, 0.09));
+  object-fit: fill;
 }
 
 .brand span {
@@ -234,8 +231,8 @@ input:focus-visible {
   max-height: calc(100svh - 28px);
   padding: 0;
   overflow: visible;
-  border: 1px solid var(--border);
-  border-radius: 28px;
+  border: 0;
+  border-radius: 34px;
   color: var(--text);
   background: transparent;
   box-shadow:
@@ -254,7 +251,7 @@ input:focus-visible {
 
 .access-card {
   position: relative;
-  padding: 36px;
+  padding: 38px;
   overflow: hidden;
   border-radius: inherit;
   background:
@@ -283,8 +280,8 @@ input:focus-visible {
   height: 38px;
   padding: 0;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
+  border: 0;
+  border-radius: 16px;
   color: #9f9690;
   background: rgba(255, 255, 255, 0.025);
   cursor: pointer;
@@ -367,23 +364,27 @@ input:focus-visible {
   width: 100%;
   min-height: 54px;
   padding: 0 54px 0 16px;
-  border: 1px solid rgba(218, 174, 139, 0.2);
-  border-radius: 15px;
+  border: 0;
+  border-radius: 22px;
   color: #fff;
   background: rgba(0, 0, 0, 0.28);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    0 10px 30px rgba(0, 0, 0, 0.16);
   font-size: 0.96rem;
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  transition: background 180ms ease, box-shadow 180ms ease;
 }
 
 .password-field input:hover {
-  border-color: rgba(218, 174, 139, 0.32);
+  background: rgba(255, 255, 255, 0.045);
 }
 
 .password-field input:focus {
-  border-color: rgba(218, 174, 139, 0.56);
   outline: 0;
-  box-shadow: 0 0 0 3px rgba(182, 123, 85, 0.1);
+  background: rgba(255, 255, 255, 0.055);
+  box-shadow:
+    0 0 0 3px rgba(196, 127, 82, 0.12),
+    0 14px 34px rgba(0, 0, 0, 0.2);
 }
 
 .password-field input::placeholder {
@@ -400,7 +401,7 @@ input:focus-visible {
   padding: 0;
   place-items: center;
   border: 0;
-  border-radius: 11px;
+  border-radius: 16px;
   color: #8b817b;
   background: transparent;
   cursor: pointer;
@@ -451,8 +452,8 @@ input:focus-visible {
   justify-content: center;
   gap: 12px;
   padding: 0 19px;
-  border: 1px solid rgba(245, 224, 205, 0.7);
-  border-radius: 15px;
+  border: 0;
+  border-radius: 20px;
   color: #171210;
   background: linear-gradient(110deg, #f2e5d8, #d9b99d);
   box-shadow:
@@ -493,7 +494,7 @@ input:focus-visible {
   margin-top: 18px;
   padding: 8px 13px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 16px;
   color: #8f857f;
   background: transparent;
   cursor: pointer;
@@ -503,6 +504,41 @@ input:focus-visible {
 .access-cancel:hover {
   color: #ddd4ce;
   background: rgba(255, 255, 255, 0.03);
+}
+
+.access-card button {
+  --glow-x: 50%;
+  --glow-y: 50%;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.access-submit,
+.access-cancel {
+  position: relative;
+}
+
+.access-card button::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at var(--glow-x) var(--glow-y), rgba(255, 240, 222, 0.32), rgba(211, 137, 86, 0.16) 32%, transparent 70%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 340ms ease;
+}
+
+.access-card button:hover::before,
+.access-card button:focus-visible::before {
+  opacity: 1;
+}
+
+.access-card button > * {
+  position: relative;
+  z-index: 1;
 }
 
 .noscript {
@@ -539,11 +575,12 @@ input:focus-visible {
 
   .brand {
     gap: 10px;
-    padding: 10px 14px;
+    padding: 0;
   }
 
   .brand img {
-    width: 51px;
+    width: 55px;
+    height: 49px;
   }
 
   .brand span {
@@ -620,4 +657,3 @@ input:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
-
