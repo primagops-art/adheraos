@@ -221,9 +221,10 @@ function drawRibbon({ start, end, curve, direction, spread, phase, bands, column
 }
 
 function drawTopField(time, compact) {
-  const rows = compact ? 25 : 34;
-  const columns = compact ? 78 : 124;
-  const flow = reducedMotion.matches ? 0 : time * 0.000016;
+  const rows = compact ? 23 : 32;
+  const columns = compact ? 58 : 82;
+  const startX = compact ? 0.48 : 0.53;
+  const fieldWidth = compact ? 0.68 : 0.59;
   const waveMotion = reducedMotion.matches ? 0 : time * 0.001;
   const shimmerMotion = reducedMotion.matches ? 0 : time * 0.002;
 
@@ -235,29 +236,31 @@ function drawTopField(time, compact) {
 
     for (let column = 0; column < columns; column += 1) {
       const baseProgress = columns === 1 ? 0 : column / (columns - 1);
-      const progress = (baseProgress + flow + row * 0.0013) % 1;
-      const shallowInset = Math.pow(Math.sin(Math.PI * progress), 1.18);
+      const localMotion = reducedMotion.matches
+        ? 0
+        : Math.sin(time * 0.00022 + row * 0.16) * 0.0035;
+      const progress = Math.max(0, Math.min(1, baseProgress + localMotion));
+      const shallowInset = Math.sin(Math.PI * progress);
       const innerEdge = height * (
-        (compact ? 0.17 : 0.145)
-        + progress * (compact ? 0.35 : 0.43)
-        - shallowInset * (compact ? 0.045 : 0.062)
+        -0.04
+        + Math.pow(progress, 1.48) * (compact ? 0.51 : 0.49)
+        - shallowInset * (compact ? 0.025 : 0.035)
       );
-      const outerEdge = -height * 0.075;
+      const outerEdge = -height * 0.09;
       const wave = Math.sin(progress * 11.5 + row * 0.46 + waveMotion);
       const crossWave = Math.cos(progress * 6.8 - row * 0.28 - waveMotion * 0.7);
       const shimmer = 0.72 + Math.sin(progress * 23 - shimmerMotion + row * 0.81) * 0.28;
-      const topPresence = 0.7 + Math.sin(Math.PI * Math.min(1, rowProgress * 1.35)) * 0.3;
-      const logoGuard = progress < 0.24 && rowProgress > 0.42
-        ? 0.62 + progress * 1.15
-        : 1;
+      const fieldFade = Math.min(1, Math.max(0, (progress - 0.04) / 0.16));
+      const topPresence = 0.68 + Math.sin(Math.PI * Math.min(1, rowProgress * 1.35)) * 0.32;
 
-      const x = width * progress
+      const x = width * (startX + fieldWidth * progress)
+        - rowProgress * (compact ? 15 : 30)
         + wave * 3.6
         + crossWave * 1.8;
       const y = outerEdge + (innerEdge - outerEdge) * rowProgress
         + wave * (compact ? 4.2 : 6.2)
         + crossWave * 2.2;
-      const alpha = Math.max(0, innerEdgeFade * shimmer * topPresence * logoGuard * 0.76);
+      const alpha = Math.max(0, innerEdgeFade * shimmer * topPresence * fieldFade * 0.78);
       const warmMix = (Math.sin(progress * 12 + row * 0.54 + 0.7) + 1) / 2;
       const highlight = (column + row * 3) % 29 === 0 ? 0.34 : 0;
       const radius = 0.52 + warmMix * 0.7 + highlight;

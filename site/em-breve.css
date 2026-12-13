@@ -136,7 +136,7 @@ input:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 16px;
   margin: 0;
   padding: 0;
   border: 0;
@@ -148,17 +148,16 @@ input:focus-visible {
 }
 
 .brand img {
-  width: clamp(58px, 5vw, 74px);
-  height: clamp(51px, 4.45vw, 66px);
-  padding: 3px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, #080808 0 57%, rgba(8, 8, 8, 0.96) 66%, transparent 80%);
-  filter: drop-shadow(0 0 12px rgba(235, 182, 137, 0.09));
-  object-fit: fill;
+  width: clamp(72px, 5.8vw, 86px);
+  height: auto;
+  padding: 0;
+  background: none;
+  filter: drop-shadow(0 0 12px rgba(235, 182, 137, 0.07));
+  object-fit: contain;
 }
 
 .brand span {
-  font-size: clamp(1.7rem, 3vw, 2.25rem);
+  font-size: clamp(1.85rem, 3vw, 2.4rem);
   font-weight: 620;
   letter-spacing: -0.045em;
 }
@@ -237,7 +236,7 @@ input:focus-visible {
   background: transparent;
   box-shadow:
     0 34px 100px rgba(0, 0, 0, 0.72),
-    0 0 74px rgba(149, 91, 51, 0.16);
+    0 0 74px rgba(54, 40, 96, 0.13);
 }
 
 .access-dialog[open] {
@@ -255,8 +254,8 @@ input:focus-visible {
   overflow: hidden;
   border-radius: inherit;
   background:
-    radial-gradient(circle at 86% -8%, rgba(186, 116, 69, 0.15), transparent 35%),
-    linear-gradient(145deg, rgba(27, 22, 20, 0.97), rgba(8, 8, 9, 0.98));
+    radial-gradient(circle at 86% -8%, rgba(67, 48, 92, 0.14), transparent 36%),
+    linear-gradient(145deg, rgba(16, 16, 18, 0.99), rgba(5, 5, 6, 0.99));
   text-align: center;
 }
 
@@ -267,8 +266,8 @@ input:focus-visible {
   width: 64%;
   height: 1px;
   content: "";
-  background: linear-gradient(90deg, transparent, rgba(226, 175, 133, 0.72), transparent);
-  box-shadow: 0 0 24px rgba(196, 123, 72, 0.56);
+  background: linear-gradient(90deg, transparent, rgba(180, 155, 255, 0.36), transparent);
+  box-shadow: 0 0 24px rgba(37, 68, 255, 0.2);
 }
 
 .dialog-close {
@@ -454,11 +453,11 @@ input:focus-visible {
   padding: 0 19px;
   border: 0;
   border-radius: 20px;
-  color: #171210;
-  background: linear-gradient(110deg, #f2e5d8, #d9b99d);
+  color: #f7f4ef;
+  background: linear-gradient(135deg, #252224 0%, #111113 58%, #080809 100%);
   box-shadow:
-    0 14px 34px rgba(124, 77, 47, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    0 14px 34px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
   cursor: pointer;
   font-size: 0.86rem;
   font-weight: 720;
@@ -466,10 +465,11 @@ input:focus-visible {
 }
 
 .access-submit:hover {
-  filter: brightness(1.045);
+  filter: brightness(1.08);
   box-shadow:
-    0 18px 42px rgba(124, 77, 47, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+    0 18px 42px rgba(0, 0, 0, 0.42),
+    0 0 26px rgba(37, 68, 255, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
   transform: translateY(-1px);
 }
 
@@ -483,8 +483,8 @@ input:focus-visible {
 .access-submit.is-loading .submit-arrow {
   width: 14px;
   height: 14px;
-  border: 2px solid rgba(23, 18, 16, 0.25);
-  border-top-color: #171210;
+  border: 2px solid rgba(255, 255, 255, 0.24);
+  border-top-color: #fff;
   border-radius: 50%;
   font-size: 0;
   animation: spin 760ms linear infinite;
@@ -524,7 +524,8 @@ input:focus-visible {
   z-index: 0;
   border-radius: inherit;
   background:
-    radial-gradient(circle at var(--glow-x) var(--glow-y), rgba(255, 240, 222, 0.32), rgba(211, 137, 86, 0.16) 32%, transparent 70%);
+    radial-gradient(ellipse 75% 100% at var(--glow-x) var(--glow-y), rgba(240, 232, 255, 0.15) 0%, rgba(171, 85, 230, 0.22) 24%, transparent 72%),
+    radial-gradient(ellipse 95% 140% at calc(var(--glow-x) + 24%) calc(var(--glow-y) + 25%), rgba(8, 60, 255, 0.4) 0%, rgba(24, 38, 217, 0.17) 44%, transparent 78%);
   content: "";
   opacity: 0;
   pointer-events: none;
@@ -579,8 +580,8 @@ input:focus-visible {
   }
 
   .brand img {
-    width: 55px;
-    height: 49px;
+    width: 62px;
+    height: auto;
   }
 
   .brand span {
