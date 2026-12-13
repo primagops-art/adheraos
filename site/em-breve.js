@@ -192,21 +192,63 @@ function drawRibbon({ start, end, curve, direction, spread, phase, bands, column
   }
 }
 
+function drawTopField(time, compact) {
+  const rows = compact ? 25 : 34;
+  const columns = compact ? 78 : 124;
+  const flow = reducedMotion.matches ? 0 : time * 0.000016;
+  const waveMotion = reducedMotion.matches ? 0 : time * 0.001;
+  const shimmerMotion = reducedMotion.matches ? 0 : time * 0.002;
+
+  for (let row = 0; row < rows; row += 1) {
+    const rowProgress = rows === 1 ? 0 : row / (rows - 1);
+    const innerEdgeFade = rowProgress > 0.76
+      ? Math.pow((1 - rowProgress) / 0.24, 0.58)
+      : 1;
+
+    for (let column = 0; column < columns; column += 1) {
+      const baseProgress = columns === 1 ? 0 : column / (columns - 1);
+      const progress = (baseProgress + flow + row * 0.0013) % 1;
+      const shallowInset = Math.pow(Math.sin(Math.PI * progress), 1.18);
+      const innerEdge = height * (
+        (compact ? 0.17 : 0.145)
+        + progress * (compact ? 0.35 : 0.43)
+        - shallowInset * (compact ? 0.045 : 0.062)
+      );
+      const outerEdge = -height * 0.075;
+      const wave = Math.sin(progress * 11.5 + row * 0.46 + waveMotion);
+      const crossWave = Math.cos(progress * 6.8 - row * 0.28 - waveMotion * 0.7);
+      const shimmer = 0.72 + Math.sin(progress * 23 - shimmerMotion + row * 0.81) * 0.28;
+      const topPresence = 0.7 + Math.sin(Math.PI * Math.min(1, rowProgress * 1.35)) * 0.3;
+      const logoGuard = progress < 0.24 && rowProgress > 0.42
+        ? 0.62 + progress * 1.15
+        : 1;
+
+      const x = width * progress
+        + wave * 3.6
+        + crossWave * 1.8;
+      const y = outerEdge + (innerEdge - outerEdge) * rowProgress
+        + wave * (compact ? 4.2 : 6.2)
+        + crossWave * 2.2;
+      const alpha = Math.max(0, innerEdgeFade * shimmer * topPresence * logoGuard * 0.76);
+      const warmMix = (Math.sin(progress * 12 + row * 0.54 + 0.7) + 1) / 2;
+      const highlight = (column + row * 3) % 29 === 0 ? 0.34 : 0;
+      const radius = 0.52 + warmMix * 0.7 + highlight;
+
+      context.beginPath();
+      context.fillStyle = warmMix > 0.48
+        ? `rgba(226, 184, 132, ${alpha})`
+        : `rgba(178, 112, 74, ${alpha * 0.88})`;
+      context.arc(x, y, radius, 0, Math.PI * 2);
+      context.fill();
+    }
+  }
+}
+
 function drawParticles(time = 0) {
   context.clearRect(0, 0, width, height);
   const compact = width < 640;
 
-  drawRibbon({
-    start: compact ? { x: 0.26, y: -0.16 } : { x: 0.47, y: -0.15 },
-    end: { x: compact ? 1.27 : 1.14, y: compact ? 0.52 : 0.54 },
-    curve: compact ? { x: -42, y: -26 } : { x: -92, y: -44 },
-    direction: { x: -0.55, y: 0.48 },
-    spread: compact ? 310 : 430,
-    phase: 0.7,
-    bands: compact ? 20 : 29,
-    columns: compact ? 64 : 92,
-    time,
-  });
+  drawTopField(time, compact);
 
   drawRibbon({
     start: { x: compact ? -0.36 : -0.2, y: compact ? 0.48 : 0.43 },
@@ -241,4 +283,3 @@ document.addEventListener('visibilitychange', () => {
 });
 reducedMotion.addEventListener('change', restartParticles);
 restartParticles();
-
