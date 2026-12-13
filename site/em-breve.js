@@ -148,38 +148,69 @@ function resizeCanvas() {
   context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 }
 
-function drawParticles(time = 0) {
-  context.clearRect(0, 0, width, height);
-  const spacing = width < 640 ? 18 : 16;
-  const waveCenter = height * 0.67;
-  const amplitude = Math.min(68, height * 0.09);
-  const speed = reducedMotion.matches ? 0 : time * 0.00012;
-  const bands = width < 640 ? 8 : 11;
+function drawRibbon({ start, end, curve, direction, spread, phase, bands, columns, time }) {
+  const motion = reducedMotion.matches ? 0 : time * 0.00008;
 
   for (let band = 0; band < bands; band += 1) {
-    const bandOffset = (band - (bands - 1) / 2) * 13;
-    const bandAlpha = 1 - Math.abs(band - (bands - 1) / 2) / (bands * 0.72);
+    const bandPosition = bands === 1 ? 0 : band / (bands - 1);
+    const bandOffset = (bandPosition - 0.5) * (width < 640 ? spread * 0.72 : spread);
+    const bandFade = Math.sin(Math.PI * (0.1 + bandPosition * 0.8));
 
-    for (let x = -spacing; x <= width + spacing; x += spacing) {
-      const normalized = x / Math.max(width, 1);
-      const envelope = Math.sin(Math.PI * Math.max(0, Math.min(1, normalized)));
-      const y = waveCenter
-        + Math.sin(x * 0.009 + speed + band * 0.48) * amplitude * envelope
-        + Math.sin(x * 0.0037 - speed * 0.72 + band) * 22
-        + bandOffset;
-      const shimmer = 0.46 + Math.sin(x * 0.018 + time * 0.00045 + band) * 0.22;
-      const alpha = Math.max(0.025, bandAlpha * shimmer * 0.34 * envelope);
-      const warmMix = (Math.sin(x * 0.004 + band) + 1) / 2;
-      const radius = 0.55 + warmMix * 0.7;
+    for (let column = 0; column < columns; column += 1) {
+      const progress = columns === 1 ? 0 : column / (columns - 1);
+      const edgeFade = Math.sin(Math.PI * progress);
+      const bend = Math.sin(progress * Math.PI) * curve;
+      const drift = Math.sin(progress * 7 + band * 0.62 + motion * 2 + phase);
+      const shimmer = 0.62 + Math.sin(progress * 18 - motion * 4 + band * 0.9 + phase) * 0.28;
+
+      const x = width * (start.x + (end.x - start.x) * progress)
+        + direction.x * bandOffset
+        + drift * 2.4;
+      const y = height * (start.y + (end.y - start.y) * progress)
+        + direction.y * bandOffset
+        + bend
+        + drift * 3.2;
+      const alpha = Math.max(0, edgeFade * bandFade * shimmer * 0.62);
+      const warmMix = (Math.sin(progress * 9 + band * 0.55 + phase) + 1) / 2;
+      const radius = 0.52 + warmMix * 0.72;
 
       context.beginPath();
-      context.fillStyle = warmMix > 0.55
-        ? `rgba(222, 179, 124, ${alpha})`
-        : `rgba(181, 119, 80, ${alpha})`;
+      context.fillStyle = warmMix > 0.5
+        ? `rgba(226, 184, 132, ${alpha})`
+        : `rgba(178, 112, 74, ${alpha * 0.9})`;
       context.arc(x, y, radius, 0, Math.PI * 2);
       context.fill();
     }
   }
+}
+
+function drawParticles(time = 0) {
+  context.clearRect(0, 0, width, height);
+  const compact = width < 640;
+
+  drawRibbon({
+    start: compact ? { x: 0.32, y: -0.1 } : { x: 0.51, y: -0.08 },
+    end: { x: 1.13, y: compact ? 0.45 : 0.46 },
+    curve: compact ? -24 : -38,
+    direction: { x: 0.34, y: -0.2 },
+    spread: 210,
+    phase: 0.7,
+    bands: compact ? 9 : 13,
+    columns: compact ? 38 : 52,
+    time,
+  });
+
+  drawRibbon({
+    start: { x: -0.16, y: compact ? 0.54 : 0.5 },
+    end: compact ? { x: 0.46, y: 1.12 } : { x: 0.38, y: 1.1 },
+    curve: compact ? 22 : 34,
+    direction: { x: -0.58, y: 0.46 },
+    spread: 300,
+    phase: 3.1,
+    bands: compact ? 9 : 13,
+    columns: compact ? 36 : 48,
+    time,
+  });
 
   if (!reducedMotion.matches && !document.hidden) {
     animationFrame = window.requestAnimationFrame(drawParticles);
@@ -202,3 +233,4 @@ document.addEventListener('visibilitychange', () => {
 });
 reducedMotion.addEventListener('change', restartParticles);
 restartParticles();
+
